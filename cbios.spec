@@ -11,6 +11,7 @@ Source0:        https://downloads.sourceforge.net/%{name}/%{name}-%{version}.zip
 BuildArch:      noarch
 BuildRequires:	make
 BuildRequires:  pasmo
+BuildRequires:  python
 
 %description
 C-BIOS is a BIOS compatible with the MSX BIOS written from scratch by BouKiCHi.
@@ -33,8 +34,8 @@ Adds C-BIOS support for openMSX, a third party MSX compatible BIOS.
 sed -i 's/\r//' doc/*.txt
 
 # Character encoding fixes
-iconv -f iso8859-1 doc/cbios.txt -t utf8 > doc/cbios.conv \
-    && /bin/mv -f doc/cbios.conv doc/cbios.txt
+# The build chroot iconv has no ISO-8859-1.
+python -c 'import pathlib; p=pathlib.Path("doc/cbios.txt"); p.write_bytes(p.read_bytes().decode("latin-1").encode("utf-8"))'
 
 %build
 %make_build
